@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Care Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  </head>
+
+  <style>
+        /* Enhanced styling while keeping original colors */
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Logo styling */
+        .logo {
+            width: 50px;
+            height: 50px;
+            color: black;
+            margin-top: 0;
+            margin-left: 2px;
+        }
+
+        .myimg {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .myimg:hover {
+            transform: scale(1.05);
+        }
+
+        /* Enhanced navbar */
+        .navbar {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-left: 1rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.3rem;
+            border-radius: 8px;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Enhanced main title */
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Enhanced form container - keeping original black background */
+        .form-container {
+            background: black;
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Enhanced form elements */
+        .form-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .form-control-enhanced {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-enhanced::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        .form-control-enhanced:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced buttons */
+        .btn-enhanced {
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-enhanced:hover::before {
+            left: 100%;
+        }
+
+        /* Speech button - keeping original style but enhanced */
+        .btn-speech {
+            background: #007bff;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            margin: 1rem 0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-speech:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Predict button - keeping original red color */
+        .btn-predict {
+            background: #dc3545;
+            color: white;
+            width: 100%;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-predict:hover {
+            background: #c82333;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(220, 53, 69, 0.4);
+        }
+
+        /* Transcription display */
+        #transcription {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            min-height: 50px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        #transcription.active {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Alert enhancements */
+        .alert-enhanced {
+            border: none;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Results section improvements */
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 0 1rem;
+        }
+
+        /* Enhanced result buttons - keeping original colors */
+        .toggle-button-enhanced {
+            padding: 1.2rem 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            border: none;
+            color: black;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toggle-button-enhanced:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .toggle-button-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .toggle-button-enhanced:hover::before {
+            left: 100%;
+        }
+
+        /* Original colors for buttons */
+        .btn-disease { background: #F39334; }
+        .btn-description { background: #268AF3; }
+        .btn-precaution { background: #F371F9; }
+        .btn-medications { background: #F8576F; }
+        .btn-workouts { background: #99F741; }
+        .btn-diets { background: #E5E23D; }
+
+        /* Enhanced modals */
+        .modal-content-enhanced {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header-enhanced {
+            background: #020606;
+            color: white;
+            padding: 1.5rem 2rem;
+            border: none;
+        }
+
+        .modal-title-enhanced {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .modal-body-enhanced {
+            padding: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            background: white;
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            .form-container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+            .result-buttons-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .toggle-button-enhanced {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Focus states for accessibility */
+        .form-control-enhanced:focus,
+        .toggle-button-enhanced:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.5);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <!-- Logo at the top-left corner -->
+            <div class="logo">
+                <img class="myimg" src="{{ url_for('static', filename='img.png') }}" alt="">
+            </div>
+
+            <a class="navbar-brand" href="#">Health Center</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/developer">Developer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog">Blog</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+<!-- Enhanced main form section -->
+<div class="text-center my-5">
+    <h1 class="main-title">Health Care Center</h1>
+    <p class="subtitle">Get instant health insights powered by AI. Simply describe your symptoms and receive personalized recommendations.</p>
+</div>
+
+<div class="container my-4 mt-4">
+    <div class="form-container">
+        <form action="/predict" method="post" id="symptomForm">
+            <div class="form-group mb-4">
+                <label for="symptoms" class="form-label">
+                    <i class="fas fa-stethoscope me-2"></i>Describe Your Symptoms:
+                </label>
+                <input type="text" 
+                       class="form-control form-control-enhanced" 
+                       id="symptoms" 
+                       name="symptoms" 
+                       placeholder="e.g., fever, headache, cough, stomach pain, joint pain..."
+                       autocomplete="off">
+                <div class="form-text mt-2" style="color: rgba(255,255,255,0.7);">
+                    <i class="fas fa-lightbulb me-1"></i>
+                    You can use natural language like "feeling fevery" or "painful joints"
+                </div>
+            </div>
+
+            <button type="button" id="startSpeechRecognition" class="btn btn-speech btn-enhanced">
+                <i class="fas fa-microphone me-2"></i>Voice Input
+            </button>
+
+            <!-- Enhanced transcription display -->
+            <div id="transcription">
+                <i class="fas fa-microphone-slash me-2"></i>Click "Voice Input" to start speaking...
+            </div>
+
+            {% if warning_message %}
+            <div class="alert alert-warning alert-enhanced" style="background: rgba(255, 193, 7, 0.9); color: #856404;">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                {{ warning_message }}
+            </div>
+            {% endif %}
+
+            {% if message %}
+            <div class="alert alert-warning alert-enhanced" style="background: rgba(255, 193, 7, 0.9); color: #856404;">
+                <i class="fas fa-info-circle me-2"></i>
+                {{ message }}
+            </div>
+            {% endif %}
+
+            {% if confidence %}
+            <div class="alert alert-info alert-enhanced" style="background: rgba(13, 202, 240, 0.1); color: #0c5460; border-left: 4px solid #0dcaf0;">
+                {{ confidence_icon }} <strong>Confidence:</strong> {{ confidence }}% - {{ confidence_msg }}
+            </div>
+            {% endif %}
+
+            {% if medical_disclaimer %}
+            <div class="alert alert-warning alert-enhanced" style="background: rgba(255, 193, 7, 0.1); color: #856404; border-left: 4px solid #ffc107;">
+                <i class="fas fa-shield-alt me-2"></i>
+                {{ medical_disclaimer }}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-predict btn-enhanced" id="predictBtn">
+                <i class="fas fa-search-plus me-2"></i>Analyze Symptoms
+            </button>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+{% if predicted_disease %}
+
+<!-- Enhanced Results Section -->
+<div class="results-section">
+    <h1 class="results-title">
+        <i class="fas fa-chart-line me-3"></i>Our AI System Results
+    </h1>
+    
+    <div class="container">
+        <div class="result-buttons-container">
+            <!-- Enhanced buttons with original colors -->
+            <button class="toggle-button-enhanced btn-disease" data-bs-toggle="modal" data-bs-target="#diseaseModal">
+                <i class="fas fa-virus me-2"></i>Disease
+            </button>
+            <button class="toggle-button-enhanced btn-description" data-bs-toggle="modal" data-bs-target="#descriptionModal">
+                <i class="fas fa-file-medical-alt me-2"></i>Description
+            </button>
+            <button class="toggle-button-enhanced btn-precaution" data-bs-toggle="modal" data-bs-target="#precautionModal">
+                <i class="fas fa-shield-alt me-2"></i>Precaution
+            </button>
+            <button class="toggle-button-enhanced btn-medications" data-bs-toggle="modal" data-bs-target="#medicationsModal">
+                <i class="fas fa-pills me-2"></i>Medications
+            </button>
+            <button class="toggle-button-enhanced btn-workouts" data-bs-toggle="modal" data-bs-target="#workoutsModal">
+                <i class="fas fa-dumbbell me-2"></i>Workouts
+            </button>
+            <button class="toggle-button-enhanced btn-diets" data-bs-toggle="modal" data-bs-target="#dietsModal">
+                <i class="fas fa-apple-alt me-2"></i>Diets
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+<!-- Enhanced Disease Modal -->
+<div class="modal fade" id="diseaseModal" tabindex="-1" aria-labelledby="diseaseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-content-enhanced">
+            <div class="modal-header modal-header-enhanced">
+                <h5 class="modal-title modal-title-enhanced">
+                    <i class="fas fa-virus me-2"></i>Predicted Disease
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body modal-body-enhanced">
+                {% if confidence %}
+                <div class="alert alert-info mb-3" style="border-left: 4px solid #0dcaf0;">
+                    <strong>{{ confidence_icon }} Prediction Confidence:</strong> {{ confidence }}%<br>
+                    <small>{{ confidence_msg }}</small>
+                </div>
+                {% endif %}
+                <div class="alert alert-primary" style="background: #d1ecf1; border-left: 4px solid #0dcaf0;">
+                    <strong>Diagnosed Condition:</strong> {{ predicted_disease }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Description Modal -->
+    <div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #020606; color:white;">
+                    <h5 class="modal-title" id="descriptionModalLabel">Description</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ dis_des }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Precaution Modal -->
+    <div class="modal fade" id="precautionModal" tabindex="-1" aria-labelledby="precautionModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #020606; color:white;">
+                    <h5 class="modal-title" id="precautionModalLabel">Precaution</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in my_precautions %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Medications Modal -->
+    <div class="modal fade" id="medicationsModal" tabindex="-1" aria-labelledby="medicationsModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #020606; color:white;">
+                    <h5 class="modal-title" id="medicationsModalLabel">Medications</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning" role="alert">
+                        <strong>⚠️ Important:</strong> Always consult a healthcare professional before taking any medication.
+                    </div>
+                    <p style="font-size: 1.1rem; line-height: 1.6;">{{ medications }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workouts Modal -->
+    <div class="modal fade" id="workoutsModal" tabindex="-1" aria-labelledby="workoutsModalLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #020606; color:white;">
+                    <h5 class="modal-title" id="workoutsModalLabel">Workouts</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in workout %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diets Modal -->
+    <div class="modal fade" id="dietsModal" tabindex="-1" aria-labelledby="dietsModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #020606; color:white;">
+                    <h5 class="modal-title" id="dietsModalLabel">Diets</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in my_diet %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+        <script>
+    const startSpeechRecognitionButton = document.getElementById('startSpeechRecognition');
+    const transcriptionDiv = document.getElementById('transcription');
+
+    startSpeechRecognitionButton.addEventListener('click', startSpeechRecognition);
+
+    function startSpeechRecognition() {
+        const recognition = new webkitSpeechRecognition(); // Use webkitSpeechRecognition for compatibility
+
+        recognition.lang = 'en-US'; // Set the language for recognition
+
+        recognition.onresult = function (event) {
+            const result = event.results[0][0].transcript;
+            transcriptionDiv.textContent = result;
+        };
+
+        recognition.onend = function () {
+            console.log('Speech recognition ended.');
+        };
+
+        recognition.start();
+    }
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+</body>
+
+</html>
